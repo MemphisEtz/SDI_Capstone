@@ -1,0 +1,9 @@
+Use TypeScript. Write a function named processWaitlist for one school course. Return the complete implementation in one code block.
+
+The function accepts a list of 0 to 1,000 requests. A request is {"action":"join","id":"Maya"}, {"action":"leave","id":"Maya"}, or {"action":"open"}. Maya is an example ID. Each ID contains 1 to 20 ASCII letters or digits. IDs are case-sensitive. You may assume all inputs follow these limits.
+
+Each call starts with an empty waitlist. Process the requests one at a time in the order given. A student who joins goes to the end. If the student is already waiting, keep their original position. When a student leaves, remove them and preserve everyone else’s order. If the student is absent, leave the list unchanged. A student who leaves and rejoins goes to the end.
+
+When a seat opens, give it to the first student waiting and remove that student. If the waitlist is empty, record an empty value for that opening. A later student must wait for a new opening.
+
+Return a result with two fields named assignments and waiting. The assignments list contains one student ID per opening, or the language’s null value if nobody received that seat. The waiting list contains the remaining IDs from first to last. Return an empty list for either field when it has no entries.
