@@ -1,0 +1,28 @@
+Run from the repository root: node TypeScript/test_waitlist.ts (Node 24)
+
+Correctness
+PASS empty batch {"assignments":[],"waiting":[]}
+PASS duplicate join and absent leave {"assignments":["Maya"],"waiting":["Eli"]}
+PASS case-sensitive IDs {"assignments":["A"],"waiting":["a"]}
+PASS 1,000 requests {"assignments":["AAAAAAAAAAAAAAAAAAAA",null],"waiting":[]}
+Maya kept her original position after joining twice. At the input limit, 998 joins by one student produced one assignment and one empty opening.
+
+Evaluation order
+PASS after Eli rejoins {"assignments":[],"waiting":["Maya","Sam","Eli"]}
+PASS after two openings {"assignments":["Maya","Sam"],"waiting":["Eli"]}
+Leaving and rejoining moved Eli behind Sam, so Maya and Sam received the two seats.
+
+Types
+PASS empty assignment === null; filled assignment has type string
+The declared assignment type is string | null. The runtime check observed both values allowed by that declaration.
+
+Memory
+PASS input preserved; second result: {"assignments":["Maya"],"waiting":["Eli"]}
+Clearing both arrays in the first result left the second result and the original requests intact.
+
+Verifiability
+PASS checker caught reversed expectation [Sam, Maya]; observed order was [Maya, Sam].
+Reversing only the expected seat order triggered an assertion failure.
+
+Concurrency
+Concurrency is outside this problem because each call handles one course's requests in the supplied order and creates its own waitlist.
